@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTAD — Anasayfa Tasarım Önizlemeleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;1,9..40,300&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: hidden; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #1a1814;
+      color: #f5f0e8;
+      min-height: 100vh;
+      padding: 3rem 1.5rem;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .badge {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #a89880;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .sub {
+      color: #c4b8a4;
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 52ch;
+      margin-bottom: 3rem;
+    }
+    .cards {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(245, 240, 232, 0.12);
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    a.card:hover {
+      border-color: rgba(245, 240, 232, 0.35);
+      transform: translateY(-4px);
+    }
+    .card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+    .card-a .card-img {
+      background-image: url('https://mtad.com.tr/wp-content/uploads/2021/05/Bahce-Terasli-Oda-1-scaled.jpg');
+    }
+    .card-b .card-img {
+      background-image: url('https://mtad.com.tr/wp-content/uploads/2024/11/612756926d8cb2868.jpg_e1080.avif');
+      filter: brightness(0.55);
+    }
+    .card-body { padding: 1.5rem; }
+    .card-num {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8a7d6a;
+      margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: #a89a88;
+      line-height: 1.5;
+    }
+    .note {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(245,240,232,0.1);
+      font-size: 0.8rem;
+      color: #7a6f5e;
+      line-height: 1.6;
+    }
+    .note strong { color: #c4b8a4; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="badge">3 Kare Ajans · MTAD · Tasarım önizleme</p>
+    <h1>Mustafa Teksoy<br />Architecture & Design</h1>
+    <p class="sub">İki farklı anasayfa konsepti. Görseller ve metinler mevcut mtad.com.tr sitesinden alındı. Tarayıcıda açıp müşteriye gösterebilirsiniz.</p>
+
+    <div class="cards">
+      <a class="card card-a" href="konsept-a-atolye.html">
+        <div class="card-img"></div>
+        <div class="card-body">
+          <p class="card-num">Konsept 01</p>
+          <h2 class="card-title">Galeri / Portfolyo</h2>
+          <p class="card-desc">Tam ekran açılış, proje ızgarası, sade beyaz zemin. Fotoğraf önde.</p>
+        </div>
+      </a>
+      <a class="card card-b" href="konsept-b-monograf.html">
+        <div class="card-img"></div>
+        <div class="card-body">
+          <p class="card-num">Konsept 02</p>
+          <h2 class="card-title">Monograf / Sinematik</h2>
+          <p class="card-desc">Koyu tema, büyük tipografi, tam ekran görseller. Cesur portfolyo etkisi.</p>
+        </div>
+      </a>
+    </div>
+
+    <p class="note"><strong>Not:</strong> Bu dosyalar canlı önizleme mockup’ıdır; kodlama ve diğer sayfalar onay sonrası. İnternet bağlantısı gerekir (görseller müşteri sitesinden yüklenir).</p>
+  </div>
+</body>
+</html>

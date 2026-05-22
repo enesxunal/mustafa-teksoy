@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTAD — Konsept B: Monograf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --text: #f2f2f0;
+      --muted: #8a8a86;
+      --accent: #c4a574;
+      --display: 'Syne', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 300;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    .preview-tag {
+      position: fixed;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 200;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--display);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.8rem;
+      pointer-events: none;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+      background: linear-gradient(to bottom, rgba(10,10,10,0.9), transparent);
+    }
+    .logo img { height: 24px; filter: brightness(0) invert(1); opacity: 0.95; }
+    nav {
+      display: flex;
+      gap: 2rem;
+      font-family: var(--display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    nav a { opacity: 0.7; transition: opacity 0.3s; }
+    nav a:hover { opacity: 1; }
+    .nav-cta {
+      opacity: 1 !important;
+      border: 1px solid rgba(242,242,240,0.35);
+      padding: 0.55rem 1.1rem;
+    }
+
+    /* Hero fullscreen */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.55) contrast(1.05);
+      animation: kenBurns 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1) translateY(0); }
+      to { transform: scale(1.08) translateY(-2%); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,10,10,0.95) 0%,
+        rgba(10,10,10,0.4) 45%,
+        rgba(10,10,10,0.25) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(5.5rem, 10vh, 7rem) clamp(1.25rem, 5vw, 4rem) clamp(2rem, 6vh, 4rem);
+    }
+    .hero-eyebrow {
+      font-family: var(--display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 9vw, 7rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      max-width: 12ch;
+      margin-bottom: 1.5rem;
+    }
+    .hero-sub {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: var(--muted);
+      max-width: 42ch;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(242,242,240,0.15);
+    }
+    .hero-locations {
+      font-family: var(--display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-locations strong { color: var(--text); }
+    .hero-explore {
+      font-family: var(--display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-explore span {
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      animation: pulseLine 2s ease infinite;
+    }
+    @keyframes pulseLine {
+      0%, 100% { transform: scaleX(1); opacity: 1; }
+      50% { transform: scaleX(0.5); opacity: 0.5; }
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(242,242,240,0.08);
+      border-bottom: 1px solid rgba(242,242,240,0.08);
+      padding: 1rem 0;
+      background: var(--surface);
+    }
+    .marquee {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+    .marquee span {
+      font-family: var(--display);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+    .marquee span em { color: var(--accent); font-style: normal; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Horizontal projects */
+    .work-section {
+      padding: clamp(3rem, 8vh, 5rem) 0 clamp(3rem, 6vh, 4rem);
+    }
+    .work-header {
+      padding: 0 clamp(1.25rem, 5vw, 4rem) 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+    }
+    .work-header h2 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .work-header p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 28ch;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .work-track {
+      display: flex;
+      gap: 1.25rem;
+      padding: 0 clamp(1.25rem, 5vw, 4rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+    .work-track::-webkit-scrollbar { display: none; }
+    .work-track:active { cursor: grabbing; }
+
+    .work-card {
+      flex: 0 0 clamp(280px, 75vw, 520px);
+      scroll-snap-align: start;
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .work-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1), filter 0.5s;
+      filter: grayscale(20%) brightness(0.85);
+    }
+    .work-card:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0%) brightness(1);
+    }
+    .work-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+    }
+    .work-card-num {
+      font-family: var(--display);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .work-card h3 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .work-card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Full bleed feature */
+    .feature {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      margin: 2rem 0;
+    }
+    .feature-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .feature-bg img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.45);
+    }
+    .feature-content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(2rem, 8vw, 8rem);
+      max-width: 640px;
+    }
+    .feature-label {
+      font-family: var(--display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .feature h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .feature p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(242,242,240,0.8);
+    }
+
+    /* Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(242,242,240,0.08);
+    }
+    .pillar {
+      padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem);
+      border-right: 1px solid rgba(242,242,240,0.08);
+    }
+    .pillar:last-child { border-right: none; }
+    .pillar-num {
+      font-family: var(--display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: rgba(242,242,240,0.06);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .pillar h4 {
+      font-family: var(--display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .pillar p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Studio block */
+    .studio {
+      padding: clamp(4rem, 10vh, 7rem) clamp(1.25rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .studio h2 {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+    .studio-text p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .studio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .studio-tags span {
+      font-family: var(--display);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(242,242,240,0.2);
+      padding: 0.5rem 0.85rem;
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--accent);
+      color: var(--bg);
+      padding: clamp(4rem, 12vh, 7rem) clamp(1.25rem, 5vw, 4rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .contact h2 {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      max-width: 14ch;
+    }
+    .contact-side { text-align: right; }
+    .contact-side p {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .contact-btn {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      transition: transform 0.3s;
+    }
+    .contact-btn:hover { transform: scale(1.04); }
+
+    footer {
+      padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(242,242,240,0.06);
+    }
+    footer a { color: var(--accent); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg img,
+      .marquee { animation: none; }
+      .marquee { transform: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-explore span { animation: none; }
+    }
+
+    @media (max-width: 900px) {
+      nav a:not(.nav-cta) { display: none; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .pillars { grid-template-columns: 1fr 1fr; }
+      .pillar:nth-child(2) { border-right: none; }
+      .pillar { border-bottom: 1px solid rgba(242,242,240,0.08); }
+      .studio { grid-template-columns: 1fr; }
+      .work-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .work-header p { text-align: left; }
+      .contact { flex-direction: column; align-items: flex-start; }
+      .contact-side { text-align: left; }
+    }
+    @media (max-width: 500px) {
+      .pillars { grid-template-columns: 1fr; }
+      .pillar { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-tag">Konsept B · Önizleme</div>
+
+  <header>
+    <a class="logo" href="index.html" aria-label="Ana sayfa">
+      <img src="https://mtad.com.tr/wp-content/uploads/2021/05/NewLogo-2-233-09-e1629145466159.png" alt="MTAD" />
+    </a>
+    <nav>
+      <a href="#">Work</a>
+      <a href="#">Studio</a>
+      <a href="#" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://mtad.com.tr/wp-content/uploads/2024/11/612756926d8cb2868.jpg_e1080.avif" alt="The Grain — Chengdu" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Mustafa Teksoy Architecture & Design</p>
+      <h1>Rooted in nature</h1>
+      <p class="hero-sub">Tailored ecological architecture — crafted for life, built to endure. Projects across hospitality, housing, and education worldwide.</p>
+      <div class="hero-bar">
+        <p class="hero-locations"><strong>Barcelona</strong> · <strong>Izmir</strong> · Global practice</p>
+        <a class="hero-explore" href="#work">Explore work <span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee" aria-hidden="true">
+      <span>Architecture ·</span>
+      <span><em>Interior</em> ·</span>
+      <span>Landscape ·</span>
+      <span>Timber ·</span>
+      <span>Ecological ·</span>
+      <span>Computational ·</span>
+      <span>Architecture ·</span>
+      <span><em>Interior</em> ·</span>
+      <span>Landscape ·</span>
+      <span>Timber ·</span>
+      <span>Ecological ·</span>
+      <span>Computational ·</span>
+    </div>
+  </div>
+
+  <section class="work-section" id="work">
+    <div class="work-header reveal">
+      <h2>Work</h2>
+      <p>Selected realized projects — hospitality, housing, education & office.</p>
+    </div>
+    <div class="work-track" id="track">
+      <article class="work-card">
+        <img src="https://mtad.com.tr/wp-content/uploads/2025/01/a4a-2048x1152.avif" alt="The Grain" loading="lazy" />
+        <div class="work-card-overlay">
+          <span class="work-card-num">01</span>
+          <h3>The Grain</h3>
+          <p class="work-card-meta">Hospitality · Chengdu · 2019</p>
+        </div>
+      </article>
+      <article class="work-card">
+        <img src="https://mtad.com.tr/wp-content/uploads/2021/05/Bahce-Terasli-Oda-1-scaled.jpg" alt="Pachamama" loading="lazy" />
+        <div class="work-card-overlay">
+          <span class="work-card-num">02</span>
+          <h3>Pachamama</h3>
+          <p class="work-card-meta">Hospitality · Alaçatı · 2019</p>
+        </div>
+      </article>
+      <article class="work-card">
+        <img src="https://mtad.com.tr/wp-content/uploads/2024/12/15-scaled.avif" alt="GO House" loading="lazy" />
+        <div class="work-card-overlay">
+          <span class="work-card-num">03</span>
+          <h3>GO House</h3>
+          <p class="work-card-meta">Housing · Istanbul · 2019</p>
+        </div>
+      </article>
+      <article class="work-card">
+        <img src="https://mtad.com.tr/wp-content/uploads/2025/01/67A6567-4-scaled.avif" alt="Tarla" loading="lazy" />
+        <div class="work-card-overlay">
+          <span class="work-card-num">04</span>
+          <h3>Tarla</h3>
+          <p class="work-card-meta">Hospitality · Alaçatı · 2023</p>
+        </div>
+      </article>
+      <article class="work-card">
+        <img src="https://mtad.com.tr/wp-content/uploads/2024/12/IMG_7583-1024x768.avif" alt="KUKA House" loading="lazy" />
+        <div class="work-card-overlay">
+          <span class="work-card-num">05</span>
+          <h3>KUKA House</h3>
+          <p class="work-card-meta">Educational · Barcelona · 2024</p>
+        </div>
+      </article>
+      <article class="work-card">
+        <img src="https://mtad.com.tr/wp-content/uploads/2024/11/ALLIANCE-2-cropped-1-scaled.avif" alt="Alliance One" loading="lazy" />
+        <div class="work-card-overlay">
+          <span class="work-card-num">06</span>
+          <h3>Alliance One</h3>
+          <p class="work-card-meta">Office · Izmir · 2014</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="feature reveal">
+    <div class="feature-bg">
+      <img src="https://mtad.com.tr/wp-content/uploads/Pachamama/Photos/pachamama-ortak-alan-16.jpg" alt="Pachamama interior" />
+    </div>
+    <div class="feature-content">
+      <p class="feature-label">Featured — Pachamama Alaçatı</p>
+      <h2>Spaces that tell stories</h2>
+      <p>We approach design as a narrative — crafting environments that connect with natural systems, respond to context, and honor sustainability and artistry in every detail.</p>
+    </div>
+  </section>
+
+  <section class="pillars reveal">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h4>Holistic</h4>
+      <p>Architecture, landscape & interior as one integrated vision.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h4>Sustainable</h4>
+      <p>Natural materials, low impact, energy-conscious design.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h4>Craft</h4>
+      <p>Hand-finished details built to endure and inspire.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <h4>Global</h4>
+      <p>From Barcelona to Izmir — projects worldwide.</p>
+    </div>
+  </section>
+
+  <section class="studio reveal" id="studio">
+    <h2>The studio</h2>
+    <div class="studio-text">
+      <p>Mustafa Teksoy Architecture & Design is a research-oriented practice integrating architectural, landscape, interior, product design, and art through holistic projects.</p>
+      <p>We believe unique design stems from a philosophical foundation — where creativity resonates with both mind and heart.</p>
+      <div class="studio-tags">
+        <span>Ecological</span>
+        <span>Timber</span>
+        <span>Rammed Earth</span>
+        <span>Computational</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact reveal">
+    <h2>Let's build something</h2>
+    <div class="contact-side">
+      <p><a href="mailto:info@mtad.com.tr">info@mtad.com.tr</a><br />Mon–Fri 10:00–18:00</p>
+      <a class="contact-btn" href="mailto:info@mtad.com.tr">Get in touch</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 MTAD</span>
+    <a href="index.html">← Tüm konseptler</a>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.reveal').forEach((el) => {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) el.classList.add('visible');
+      }, { threshold: 0.1 }).observe(el);
+    });
+
+    const track = document.getElementById('track');
+    if (track) {
+      let isDown = false, startX, scrollLeft;
+      const startDrag = (x) => {
+        isDown = true;
+        startX = x - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+      };
+      const moveDrag = (x, e) => {
+        if (!isDown) return;
+        if (e) e.preventDefault();
+        track.scrollLeft = scrollLeft - (x - track.offsetLeft - startX) * 1.2;
+      };
+      track.addEventListener('mousedown', (e) => startDrag(e.pageX));
+      track.addEventListener('mouseleave', () => { isDown = false; });
+      track.addEventListener('mouseup', () => { isDown = false; });
+      track.addEventListener('mousemove', (e) => moveDrag(e.pageX, e));
+      track.addEventListener('touchstart', (e) => startDrag(e.touches[0].pageX), { passive: true });
+      track.addEventListener('touchend', () => { isDown = false; });
+      track.addEventListener('touchmove', (e) => moveDrag(e.touches[0].pageX, e), { passive: false });
+    }
+  </script>
+</body>
+</html>

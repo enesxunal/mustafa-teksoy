@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTAD — Konsept A: Galeri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #faf9f7;
+      --text: #141210;
+      --muted: #5c564e;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --pad: clamp(1.25rem, 4vw, 3rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--text);
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+
+    .preview-tag {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 300;
+      background: #141210;
+      color: #faf9f7;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.75rem;
+      pointer-events: none;
+    }
+
+    /* Header — hero üstünde şeffaf, kayınca beyaz */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.35rem var(--pad);
+      transition: background 0.35s, border-color 0.35s, color 0.35s;
+    }
+    header.on-hero { color: #fff; }
+    header.on-hero .logo img { filter: brightness(0) invert(1); }
+    header.scrolled {
+      color: var(--text);
+      background: rgba(250, 249, 247, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+    }
+    header.scrolled .logo img { filter: none; }
+    .logo img { height: 26px; width: auto; transition: filter 0.35s; }
+    nav {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Hero — tek tam ekran fotoğraf, yazı altta ortada */
+    .hero {
+      height: 100vh;
+      min-height: 560px;
+      max-height: 1100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-media img {
+      object-position: center;
+    }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 8, 6, 0.75) 0%,
+        rgba(10, 8, 6, 0.25) 35%,
+        transparent 70%
+      );
+    }
+    .hero-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 0 var(--pad) max(clamp(2.5rem, 6vh, 4rem), env(safe-area-inset-bottom, 0px));
+      color: #fff;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-caption .eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+    .hero-caption h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5.5vw, 3.75rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero-caption h1 em { font-style: italic; }
+    .hero-caption p {
+      font-size: 0.9rem;
+      opacity: 0.88;
+      max-width: 42ch;
+      margin: 0 auto 1.75rem;
+    }
+    .hero-caption a {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.55);
+      padding: 0.85rem 1.75rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .hero-caption a:hover {
+      background: #fff;
+      color: var(--text);
+      border-color: #fff;
+    }
+
+    /* Proje ızgarası — ana içerik, hemen hero altında */
+    .work {
+      padding: clamp(3.5rem, 8vh, 5.5rem) var(--pad);
+    }
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(20, 18, 16, 0.1);
+    }
+    .work-top h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+    .work-top p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 28ch;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #e8e4dc;
+      isolation: isolate;
+    }
+    .work-item:first-child {
+      grid-column: span 2;
+      aspect-ratio: 21/9;
+    }
+    .work-item img {
+      transition: transform 0.7s ease;
+    }
+    .work-item:hover img { transform: scale(1.04); }
+    .work-item figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1.25rem 1.5rem;
+      background: linear-gradient(to top, rgba(10,8,6,0.8), transparent);
+      color: #fff;
+    }
+    .work-item figcaption h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+    }
+    .work-item figcaption span {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* Kısa stüdyo */
+    .studio {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      padding: clamp(3rem, 7vh, 5rem) var(--pad);
+      background: #141210;
+      color: #faf9f7;
+    }
+    .studio h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+    .studio p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(250, 249, 247, 0.78);
+    }
+    .studio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .studio-tags span {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(250,249,247,0.25);
+      padding: 0.45rem 0.75rem;
+    }
+
+    /* Ofisler + iletişim */
+    .bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid rgba(20, 18, 16, 0.1);
+    }
+    .bottom-block {
+      padding: clamp(2rem, 4vw, 3rem) var(--pad);
+      border-right: 1px solid rgba(20, 18, 16, 0.1);
+    }
+    .bottom-block:last-child { border-right: none; }
+    .bottom-block h4 {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .bottom-block p,
+    .bottom-block a {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.45;
+    }
+    .bottom-block a { color: var(--text); }
+    .bottom-block .cta-link {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--text);
+      color: var(--white);
+      padding: 0.9rem 1.5rem;
+    }
+
+    footer {
+      padding: 1.5rem var(--pad);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(20, 18, 16, 0.1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-item img { transition: none; }
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-item:first-child { grid-column: span 1; aspect-ratio: 4/3; }
+      .work-top { flex-direction: column; align-items: flex-start; }
+      .work-top p { text-align: left; }
+      .studio { grid-template-columns: 1fr; }
+      .bottom { grid-template-columns: 1fr; }
+      .bottom-block { border-right: none; border-bottom: 1px solid rgba(20,18,16,0.1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-tag">Konsept A · Önizleme</div>
+
+  <header class="on-hero" id="header">
+    <a class="logo" href="index.html" aria-label="Ana sayfa">
+      <img src="https://mtad.com.tr/wp-content/uploads/2021/05/NewLogo-2-233-09-e1629145466159.png" alt="MTAD" width="110" height="26" />
+    </a>
+    <nav>
+      <a href="#work">Projects</a>
+      <a href="#studio">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-media">
+      <img src="https://mtad.com.tr/wp-content/uploads/2021/05/Bahce-Terasli-Oda-1-scaled.jpg" alt="Pachamama Alaçatı — MTAD" fetchpriority="high" decoding="async" />
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-caption">
+      <p class="eyebrow">Mustafa Teksoy Architecture & Design</p>
+      <h1>Tailored architecture <em>rooted in nature,</em><br />crafted for life</h1>
+      <p>Ecological architecture & natural construction — Barcelona · Izmir · Worldwide</p>
+      <a href="#work">Explore projects</a>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="work-top">
+      <h2>Selected work</h2>
+      <p>Realized projects across hospitality, housing and education.</p>
+    </div>
+    <div class="work-grid">
+      <figure class="work-item">
+        <img src="https://mtad.com.tr/wp-content/uploads/2025/01/a4a-2048x1152.avif" alt="The Grain — Chengdu" loading="lazy" />
+        <figcaption>
+          <h3>The Grain</h3>
+          <span>Hospitality · Chengdu · 2019</span>
+        </figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="https://mtad.com.tr/wp-content/uploads/Pachamama/Photos/pachamama-ortak-alan-16.jpg" alt="Pachamama" loading="lazy" />
+        <figcaption>
+          <h3>Pachamama Alaçatı</h3>
+          <span>Hospitality · Alaçatı · 2019</span>
+        </figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="https://mtad.com.tr/wp-content/uploads/2024/12/15-scaled.avif" alt="GO House" loading="lazy" />
+        <figcaption>
+          <h3>GO House</h3>
+          <span>Housing · Istanbul · 2019</span>
+        </figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="https://mtad.com.tr/wp-content/uploads/2025/01/67A6567-4-scaled.avif" alt="Tarla" loading="lazy" />
+        <figcaption>
+          <h3>Tarla</h3>
+          <span>Hospitality · Alaçatı · 2023</span>
+        </figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="https://mtad.com.tr/wp-content/uploads/2024/11/612756926d8cb2868.jpg_e1080.avif" alt="The Grain exterior" loading="lazy" />
+        <figcaption>
+          <h3>The Grain — Exterior</h3>
+          <span>Hospitality · Chengdu</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="studio" id="studio">
+    <h2>Design rooted in ecology, craft & context</h2>
+    <div>
+      <p>We design environments that connect with natural systems and stand the test of time — integrating architecture, landscape and interior in a holistic practice based in Barcelona and Izmir.</p>
+      <div class="studio-tags">
+        <span>Architecture</span>
+        <span>Interior</span>
+        <span>Landscape</span>
+        <span>Timber</span>
+        <span>Ecological build</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom" id="contact">
+    <div class="bottom-block">
+      <h4>Barcelona</h4>
+      <p>Plaça Del Les Olles, 7<br />Spain</p>
+      <a href="tel:+34610166223">+34 610 166 223</a>
+    </div>
+    <div class="bottom-block">
+      <h4>Izmir</h4>
+      <p>Alsancak Mah. 1479 Sok. No:15/25<br />Konak, Türkiye</p>
+      <a href="tel:+902324222281">+90 232 422 2281</a>
+    </div>
+    <div class="bottom-block">
+      <h4>Contact</h4>
+      <p><a href="mailto:info@mtad.com.tr">info@mtad.com.tr</a></p>
+      <a class="cta-link" href="mailto:info@mtad.com.tr">Start a project</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 MTAD Mimarlık ve Tasarım Ltd.</span>
+    <a href="index.html">← Tüm konseptler</a>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const hero = document.querySelector('.hero');
+    const onScroll = () => {
+      const past = window.scrollY > hero.offsetHeight - 80;
+      header.classList.toggle('scrolled', past);
+      header.classList.toggle('on-hero', !past);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
