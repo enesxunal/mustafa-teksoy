@@ -10,4 +10,4 @@ Mustafa Teksoy Architecture & Design için 2 anasayfa konsepti.
 
 Görseller [mtad.com.tr](https://mtad.com.tr/) üzerinden yüklenir; internet bağlantısı gerekir.
 
-3 Kare Ajans · Tasarım önizleme mockup
+[DESNOD](https://desnod.com/) · Tasarım önizleme mockup
